@@ -71,6 +71,18 @@ computing research in some fashion. Some highlights
   programs and a founder of the [OTA business consortium](https://www.orionconsortium.org) created to
   execute the [DARPA
   Constellation](https://www.darpa.mil/news-events/2022-11-28) effort
+* With Aperio Global, I built a prototype data engineering framework
+  and learned quite a bit about [Retrieval-Augmented Generation
+  (RAG)](https://en.wikipedia.org/wiki/Retrieval-augmented_generation)
+  
+* At Netrias, I worked on an internal, model training, MLOps, and API
+  deployment platform for data harmonization and alignment of
+  biomedical data. The platform was implemented on a major public
+  cloud. The work was funded by the [Advanced Research Projects Agency
+  for Health (ARPA-H)](https://arpa-h.gov) in support of the
+  [Biomedical Data Fabric (BDF)
+  Toolbox](https://arpa-h.gov/explore-funding/programs/arpa-h-bdf-toolbox)
+  program.
 
 ------
 
@@ -88,9 +100,11 @@ healthy diversity of non-fiction is included. Various
 forms of electronic dance music make me nod my head and tap my feet.
 
 Decades onward, to this very day, I still mess around with computers
-for fun. My primary programming language is [Python](https://www.python.org), I’m literate in
-[Go](https://go.dev), and taking up [Rust](https://rust-lang.org). Due to my academic heritage, I have a soft
-spot for dynamic languages in general and the [Lisp
+for fun. My primary programming language is
+[Python](https://www.python.org), I’m literate in
+[Go](https://go.dev), and keep pretending to take up
+[Rust](https://rust-lang.org). Due to my academic heritage, I have a
+soft spot for dynamic languages in general and the [Lisp
 family](https://en.wikipedia.org/wiki/Lisp_(programming_language)) in
 particular. The one true text editor is [GNU
 Emacs](https://en.wikipedia.org/wiki/GNU_Emacs). I’d be happy if it
@@ -119,15 +133,16 @@ _These days, I don’t do TheSocials (TM). The platforms are typically used in r
 
 ------
 
-**Employers**
+**Employment**
 
+* Chief Data Officer, Netrias LLC: 2024 - 2025
 * Distinguished Research Engineer / SVP Advanced Programs, Aperio
-  Global LLC: 2023 -
-  Present
+  Global LLC: 2023 - 2024
 * Chief Technology Officer / Director of Data Platforms, Data Machines
   Corporation: 2018 - 2023
-* Science Engineering and Technical Advisor (SETA) for DARPA I2O,
-  Schafer Corporation: 2016 - 2018
+* Science, Engineering, and Technical Advisor (SETA) - DARPA
+  Information Innovation Office (I2O), Schafer Corporation: 2016 -
+  2018
 * Senior Principal Research Scientist, Invincea Labs: 2014 - 2016
 * Lockheed Martin Fellow / Senior Principal Research Scientist,
   Lockheed Martin Advanced Technology Laboratories: 2007 - 2014
