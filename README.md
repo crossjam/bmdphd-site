@@ -1,7 +1,7 @@
 # bmdphd-site
 
-Source for [bmdphd.info](https://bmdphd.info), a [Quarto](https://quarto.org/)
-website using the `cosmo` theme.
+Source for [bmdphd.info](https://bmdphd.info), a [Quarto](https://quarto.org/) website
+using the `cosmo` theme.
 
 ## Requirements
 
@@ -13,8 +13,8 @@ Run `uv sync` once to install the task runner.
 
 ## Tasks
 
-Tasks live under `[tool.poe.tasks]` in `pyproject.toml`. List them with
-`uv run poe`; the `Makefile` wraps the same tasks for `make`.
+Tasks live under `[tool.poe.tasks]` in `pyproject.toml`. List them with `uv run poe`;
+the `Makefile` wraps the same tasks for `make`.
 
 | Task | What it does |
 | --- | --- |
@@ -23,6 +23,10 @@ Tasks live under `[tool.poe.tasks]` in `pyproject.toml`. List them with
 | `clean` | Remove `_site/` and Quarto's cache |
 | `rebuild` | `clean`, then `html` |
 | `serve` | Live-reloading preview (`--port N`) |
+| `lint-md` | Check Markdown and `.qmd` formatting with both `lint-md-py` and `lint-md-rs` |
+| `lint-md-py` | Check with flowmark (Python) |
+| `lint-md-rs` | Check with flowmark-rs (Rust port) |
+| `format-md` | Reformat in place with flowmark-rs (`--IMPL py` for flowmark, `--FILES "a.md b.qmd"` for specific files) |
 | `rsync_upload` | `rebuild`, then rsync `_site/` to the web host |
 
 `rsync_upload` options:

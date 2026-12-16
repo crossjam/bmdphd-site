@@ -9,6 +9,8 @@ dependencies = []
 
 [dependency-groups]
 dev = [
+    "flowmark>=0.8.0",
+    "flowmark-rs>=0.4.0",
     "poethepoet>=0.32.0",
 ]
 
@@ -52,6 +54,51 @@ quarto preview $OPTS
   options = ["--port", "-p"]
   default = "0"
   help = "Port to serve on (0 lets Quarto pick)"
+
+[tool.poe.tasks.lint-md-py]
+help = "Check Markdown and Quarto files with flowmark (Python)"
+cmd = "flowmark-py --check --extend-include '*.qmd' ."
+
+[tool.poe.tasks.lint-md-rs]
+help = "Check Markdown and Quarto files with flowmark-rs (Rust port)"
+cmd = "flowmark-rs --check --extend-include '*.qmd' ."
+
+[tool.poe.tasks.lint-md]
+help = "Check Markdown and Quarto files with both flowmark implementations"
+# Run both even if the first finds problems, and still fail the task.
+sequence = ["lint-md-py", "lint-md-rs"]
+ignore_fail = "return_non_zero"
+
+[tool.poe.tasks.format-md]
+help = "Reformat Markdown and Quarto files in place with flowmark"
+shell = """
+set -e
+case "$IMPL" in
+  py|rs) ;;
+  *) echo "IMPL must be py or rs, not '$IMPL'" >&2; exit 2 ;;
+esac
+if [ -n "$FILES" ]; then
+  TARGETS="$FILES"
+else
+  TARGETS=$(flowmark-rs --list-files --extend-include '*.qmd' .)
+fi
+if [ "$IMPL" = "rs" ]; then
+  flowmark-rs --inplace --nobackup $TARGETS
+else
+  # flowmark-py 0.8.0 rejects --inplace --nobackup ("Empty backup_suffix"),
+  # so let it write .orig backups and remove them afterwards.
+  flowmark-py --inplace $TARGETS
+  for f in $TARGETS; do rm -f "$f.orig"; done
+fi
+"""
+  [[tool.poe.tasks.format-md.args]]
+  name = "IMPL"
+  default = "rs"
+  help = "Which flowmark to use: rs (Rust port) or py (Python)"
+  [[tool.poe.tasks.format-md.args]]
+  name = "FILES"
+  default = ""
+  help = "Space-separated files to reformat (default: every .md and .qmd file)"
 
 [tool.poe.tasks.rsync_upload]
 help = "Rebuild the site and upload it to the web host via rsync+ssh"
