@@ -76,12 +76,12 @@ Some highlights
   program.
 
 * As a Senior Gen AI Engineer at Thomson Reuters Special Services ([TRSS][trss]), I was
-  immersed in agentic coding working as part of a team to build deep research agent
+  immersed in agentic coding working as part of a team to build a deep research agent
   platform. The platform had a significant internal user community of risk analysts and
   external interest from a US national security customer. My primary focus was building
   integration tooling for that external customer including connection via [Kafka][kafka]
-  and a bespoke [MCP][mcp] service. Designing and evaluating of the deep research agent
-  processing outputs was an additional area of attention.
+  and a bespoke [MCP][mcp] service. Designing and implementing [evaluation][ai-evals] of
+  the deep research processing outputs was an additional area of attention.
 
 * * *
 
@@ -131,6 +131,7 @@ mode.*
 
 **Employment**
 
+* Senior Gen AI Engineer, Thomson Reuters Special Services, LLC: 2026
 * Chief Data Officer, Netrias LLC: 2024 - 2025
 * Distinguished Research Engineer / SVP Advanced Programs, Aperio Global LLC: 2023 -
   2024
@@ -149,3 +150,4 @@ mode.*
 [trss]: https://www.trssllc.com
 [kafka]: https://kafka.apache.org/
 [mcp]: https://modelcontextprotocol.io/
+[ai-evals]: https://hamel.dev/blog/posts/evals-faq/
