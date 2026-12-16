@@ -1,6 +1,7 @@
 project:
   type: website
-  output-dir: /home/crossjam/bmdphd-site/public/quarto
+  output-dir: _site
+  pre-render: scripts/stamp_published.py
   
 website:
   title: "Brian M. Dennis, PhD"
@@ -12,6 +13,9 @@ website:
       - href: index.qmd
         text: Home
       - about.qmd
+
+  page-footer:
+    center: "Copyright (C) 2026 Brian M. Dennis · {{< var published >}}"
 
 format:
   html:
