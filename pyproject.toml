@@ -124,9 +124,12 @@ fi
 help = "Rebuild the site and upload it to the web host via rsync+ssh"
 sequence = [
   { ref = "rebuild" },
+  # The host's directories belong to caddy and are group-writable for the
+  # deploy account, which cannot change their times or modes. Skip
+  # directory times, and send the modes the host already uses.
   { shell = """
 set -e
-OPTS="-avz --no-owner --no-group --omit-dir-times"
+OPTS="-avz --no-owner --no-group --omit-dir-times --chmod=D775,F644"
 [ "$DRY_RUN" = "1" ] && OPTS="$OPTS --dry-run"
 [ "$DELETE" = "1" ] && OPTS="$OPTS --delete"
 SSH="ssh -p $SSH_PORT"
