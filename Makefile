@@ -6,6 +6,7 @@ DRY_RUN ?= 0
 DELETE ?= 0
 IMPL ?= rs
 FILES ?=
+MD ?= lint
 
 # This Makefile is a thin compatibility wrapper. The real task
 # definitions live under [tool.poe.tasks] in pyproject.toml -- run
@@ -18,7 +19,7 @@ check:
 	$(POE) check
 
 html:
-	$(POE) html
+	$(POE) html --MD $(MD)
 
 clean:
 	$(POE) clean

@@ -19,7 +19,7 @@ the `Makefile` wraps the same tasks for `make`.
 | Task | What it does |
 | --- | --- |
 | `check` | Verify the Quarto installation |
-| `html` | Render the site into `_site/` |
+| `html` | Run `lint-md`, then render the site into `_site/` (`--MD format` runs `format-md` instead) |
 | `clean` | Remove `_site/` and Quarto's cache |
 | `rebuild` | `clean`, then `html` |
 | `serve` | Live-reloading preview (`--port N`) |

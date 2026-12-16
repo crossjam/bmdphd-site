@@ -29,9 +29,27 @@ SSH_TARGET_DIR = "/var/www/bmdphd.info/"
 help = "Verify the local Quarto installation"
 cmd = "quarto check"
 
+[tool.poe.tasks._md]
+# Runs lint-md or format-md for html. Poe resolves ref targets when it
+# loads the config, so the choice has to be a switch, not "${MD}-md".
+control.expr = "${MD}"
+switch = [
+  { case = "lint", ref = "lint-md" },
+  { case = "format", ref = "format-md" },
+]
+  [[tool.poe.tasks._md.args]]
+  name = "MD"
+  default = "lint"
+  choices = ["lint", "format"]
+
 [tool.poe.tasks.html]
-help = "Render the site into the output directory"
-cmd = "quarto render"
+help = "Check (or reformat) Markdown and Quarto files, then render the site into the output directory"
+sequence = [{ ref = "_md --MD ${MD}" }, { cmd = "quarto render" }]
+  [[tool.poe.tasks.html.args]]
+  name = "MD"
+  default = "lint"
+  choices = ["lint", "format"]
+  help = "lint: stop if any file needs reformatting; format: reformat files in place first"
 
 [tool.poe.tasks.clean]
 help = "Remove the rendered output and Quarto's cache"
