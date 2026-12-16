@@ -52,8 +52,10 @@ sequence = [{ ref = "_md --MD ${MD}" }, { cmd = "quarto render" }]
   help = "lint: stop if any file needs reformatting; format: reformat files in place first"
 
 [tool.poe.tasks.clean]
-help = "Remove the rendered output and Quarto's cache"
-shell = 'rm -rf "$OUTPUT_DIR" .quarto'
+help = "Remove the rendered output"
+# .quarto/ is left alone: a running quarto preview keeps its temp files
+# there and fails if the directory disappears underneath it.
+shell = 'rm -rf "$OUTPUT_DIR"'
 
 [tool.poe.tasks.rebuild]
 help = "Clean, then render the site from scratch"

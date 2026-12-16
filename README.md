@@ -20,7 +20,7 @@ the `Makefile` wraps the same tasks for `make`.
 | --- | --- |
 | `check` | Verify the Quarto installation |
 | `html` | Run `lint-md`, then render the site into `_site/` (`--MD format` runs `format-md` instead) |
-| `clean` | Remove `_site/` and Quarto's cache |
+| `clean` | Remove `_site/` (Quarto's `.quarto/` cache is kept) |
 | `rebuild` | `clean`, then `html` |
 | `serve` | Live-reloading preview (`--port N`) |
 | `lint-md` | Check Markdown and `.qmd` formatting with both `lint-md-py` and `lint-md-rs` |
