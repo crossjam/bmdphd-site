@@ -59,7 +59,7 @@ sequence = [
   { ref = "rebuild" },
   { shell = """
 set -e
-OPTS="-avz --no-owner --no-group"
+OPTS="-avz --no-owner --no-group --omit-dir-times"
 [ "$DRY_RUN" = "1" ] && OPTS="$OPTS --dry-run"
 [ "$DELETE" = "1" ] && OPTS="$OPTS --delete"
 SSH="ssh -p $SSH_PORT"
