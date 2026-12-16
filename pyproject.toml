@@ -122,6 +122,8 @@ fi
 
 [tool.poe.tasks.rsync_upload]
 help = "Rebuild the site and upload it to the web host via rsync+ssh"
+# Tells scripts/stamp_published.py to put the publication time in the footer.
+env = { SITE_PUBLISH = "1" }
 sequence = [
   { ref = "rebuild" },
   # The host's directories belong to caddy and are group-writable for the

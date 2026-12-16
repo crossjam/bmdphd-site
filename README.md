@@ -29,6 +29,10 @@ the `Makefile` wraps the same tasks for `make`.
 | `format-md` | Reformat in place with flowmark-rs (`--IMPL py` for flowmark, `--FILES "a.md b.qmd"` for specific files) |
 | `rsync_upload` | `rebuild`, then rsync `_site/` to the web host |
 
+The footer shows when the site was last published, to the hour.
+`scripts/stamp_published.py` writes that note before every render; only `rsync_upload`
+stamps the time, so local renders say "Local preview, not published".
+
 `rsync_upload` options:
 
 - `--DRY_RUN 1` shows what would change without writing to the host
