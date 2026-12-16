@@ -1,1 +1,38 @@
 # bmdphd-site
+
+Source for [bmdphd.info](https://bmdphd.info), a [Quarto](https://quarto.org/)
+website using the `cosmo` theme.
+
+## Requirements
+
+- [Quarto](https://quarto.org/docs/get-started/) on `PATH`
+- [uv](https://docs.astral.sh/uv/)
+- `rsync` and SSH access to the web host, for deploying
+
+Run `uv sync` once to install the task runner.
+
+## Tasks
+
+Tasks live under `[tool.poe.tasks]` in `pyproject.toml`. List them with
+`uv run poe`; the `Makefile` wraps the same tasks for `make`.
+
+| Task | What it does |
+| --- | --- |
+| `check` | Verify the Quarto installation |
+| `html` | Render the site into `_site/` |
+| `clean` | Remove `_site/` and Quarto's cache |
+| `rebuild` | `clean`, then `html` |
+| `serve` | Live-reloading preview (`--port N`) |
+| `rsync_upload` | `rebuild`, then rsync `_site/` to the web host |
+
+`rsync_upload` options:
+
+- `--DRY_RUN 1` shows what would change without writing to the host
+- `--DELETE 1` removes files on the host that the site no longer has
+- `--SSH_KEY path` uses a specific private key
+
+```sh
+uv run poe rsync_upload --DRY_RUN 1   # look first
+uv run poe rsync_upload               # then deploy
+make rsync_upload DRY_RUN=1           # same, via make
+```

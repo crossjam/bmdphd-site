@@ -1,0 +1,81 @@
+[project]
+name = "bmdphd-site"
+version = "0.1.0"
+description = "Content, configuration, and tools for bmdphd.info"
+readme = "README.md"
+authors = [{ name = "Brian M. Dennis" }]
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "poethepoet>=0.32.0",
+]
+
+[tool.uv]
+# A project, not a package: nothing here gets built or installed.
+package = false
+
+[tool.poe.env]
+OUTPUT_DIR = "_site"
+SSH_HOST = "pirateninja-websites.exe.xyz"
+SSH_PORT = "22"
+SSH_USER = "exedev"
+SSH_TARGET_DIR = "/var/www/bmdphd.info/"
+
+[tool.poe.tasks.check]
+help = "Verify the local Quarto installation"
+cmd = "quarto check"
+
+[tool.poe.tasks.html]
+help = "Render the site into the output directory"
+cmd = "quarto render"
+
+[tool.poe.tasks.clean]
+help = "Remove the rendered output and Quarto's cache"
+shell = 'rm -rf "$OUTPUT_DIR" .quarto'
+
+[tool.poe.tasks.rebuild]
+help = "Clean, then render the site from scratch"
+sequence = ["clean", "html"]
+
+[tool.poe.tasks.serve]
+help = "Preview the site with live reload (use --port to override)"
+shell = """
+set -e
+OPTS="--no-browser"
+[ "$PORT" != "0" ] && OPTS="$OPTS --port $PORT"
+quarto preview $OPTS
+"""
+  [[tool.poe.tasks.serve.args]]
+  name = "PORT"
+  options = ["--port", "-p"]
+  default = "0"
+  help = "Port to serve on (0 lets Quarto pick)"
+
+[tool.poe.tasks.rsync_upload]
+help = "Rebuild the site and upload it to the web host via rsync+ssh"
+sequence = [
+  { ref = "rebuild" },
+  { shell = """
+set -e
+OPTS="-avz --no-owner --no-group"
+[ "$DRY_RUN" = "1" ] && OPTS="$OPTS --dry-run"
+[ "$DELETE" = "1" ] && OPTS="$OPTS --delete"
+SSH="ssh -p $SSH_PORT"
+[ -n "$SSH_KEY" ] && SSH="$SSH -i $SSH_KEY"
+rsync $OPTS -e "$SSH" "$OUTPUT_DIR"/ "$SSH_USER@$SSH_HOST:$SSH_TARGET_DIR"
+""" },
+]
+  [[tool.poe.tasks.rsync_upload.args]]
+  name = "SSH_KEY"
+  default = ""
+  help = "Path to an SSH private key to use for rsync"
+  [[tool.poe.tasks.rsync_upload.args]]
+  name = "DRY_RUN"
+  default = "0"
+  help = "Set to 1 to show what rsync would change without writing to the host"
+  [[tool.poe.tasks.rsync_upload.args]]
+  name = "DELETE"
+  default = "0"
+  help = "Set to 1 to remove files on the host that are no longer in the rendered site"

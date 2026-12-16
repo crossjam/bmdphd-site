@@ -1,1 +1,7 @@
 /.quarto/
+/_site/
+/.venv/
+__pycache__/
+.DS_Store
+
+**/*.quarto_ipynb
