@@ -84,6 +84,16 @@ computing research in some fashion. Some highlights
   Toolbox](https://arpa-h.gov/explore-funding/programs/arpa-h-bdf-toolbox)
   program.
 
+* As a Senior Gen AI Engineer at Thomson Reuters Special Services
+  ([TRSS][trss]), I was immersed in agentic coding working as part of
+  a team to build deep research agent platform. The platform had a
+  significant internal user community of risk analysts and external
+  interest from a US national security customer. My primary focus was
+  building integration tooling for that external customer including
+  connection via Kafka and a bespoke MCP service. Designing and
+  evaluating of the deep research agent processing outputs was an
+  additional area of attention.
+
 ------
 
 **Personal**: Great experiences and friendships were made playing
@@ -150,3 +160,5 @@ _These days, I don’t do TheSocials (TM). The platforms are typically used in r
   Department and Medill School of Journalism, 1997 - 2006
 
 ------
+
+[trss]: https://www.trssllc.com
